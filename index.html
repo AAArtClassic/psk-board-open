@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex, nofollow">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Открыть область в Pilot</title>
+  <meta name="description" content="Переход к выбранной области рабочей доски в Pilot-BIM.">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <main class="card">
+    <div class="brand"><span class="brandmark">P<span>•</span></span><div><strong>ПСК Доски</strong><span>Рабочее пространство Pilot</span></div></div>
+    <div class="board-icon" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none"><rect x="7" y="11" width="50" height="37" rx="4"/><path d="M23 48l-4 7m22-7 4 7M17 21h12v10H17zm21 9h10v9H38zm-9-4h14v4"/></svg></div>
+    <h1 id="title">Откройте ссылку с доски</h1>
+    <p id="description">В Pilot выберите область доски и скопируйте ссылку. Её можно отправить в чат или мессенджер.</p>
+    <a id="openPilot" class="primary" hidden>Открыть в Pilot</a>
+    <p id="launchHint" class="hint" role="status" aria-live="polite" hidden>Если браузер спросит разрешение на запуск приложения, выберите Pilot-BIM.</p>
+    <div id="requirements" class="requirements" hidden><strong>На компьютере с Pilot-BIM</strong><p>Нужны модуль «ПСК Доски» и доступ к этой доске. На телефоне сохраните ссылку и откройте её на рабочем компьютере.</p></div>
+    <button id="copyLink" class="secondary" hidden>Скопировать эту ссылку</button>
+    <p id="copyStatus" class="copy-status" role="status" aria-live="polite"></p>
+    <input id="manualCopy" aria-label="Ссылка для копирования" readonly hidden>
+    <details id="help" hidden><summary>Если Pilot не открылся</summary><p>Откройте эту страницу в обычном браузере на компьютере и нажмите кнопку ещё раз. Проверьте, что Pilot-BIM установлен и подключён к нужной базе.</p><p>Для открытия области нужен модуль «ПСК Доски» 1.4.38.0 или новее.</p></details>
+    <footer>Страница не загружает содержимое доски. Доступ к ней проверяет Pilot.</footer>
+  </main>
+  <script type="module" src="./app.mjs"></script>
+</body>
+</html>
