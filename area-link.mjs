@@ -13,5 +13,6 @@ export function parseShareFragment(fragment){
   data=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(bytes));
  }catch{throw Error('Ссылка на область повреждена');}
  if(!data||!validGuid(data.database)||['x','y','width','height'].some(k=>!Number.isFinite(data[k])||Math.abs(data[k])>1e12)||data.width<1e-6||data.height<1e-6)throw Error('Ссылка на область повреждена');
- return {board,token,nativeUrl:'piloturi://navigate?id='+board+'&mode='+mode+'&nodeid='+token};
+ const nativeUrl='piloturi://navigate?id='+board+'&mode='+mode+'&nodeid='+token;
+ return {board,token,nativeUrl,openUrl:nativeUrl.replace('piloturi:','pskboard:')};
 }

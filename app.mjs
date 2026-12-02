@@ -1,15 +1,15 @@
 import {parseShareFragment} from './area-link.mjs';
 const $=id=>document.getElementById(id);
 function update(){
- const open=$('openPilot');open.hidden=true;open.removeAttribute('href');
- for(const id of ['requirements','copyLink','help','launchHint','manualCopy'])$(id).hidden=true;
+ const open=$('openPilot');open.hidden=true;open.removeAttribute('href');$('standardPilot').removeAttribute('href');
+ for(const id of ['requirements','copyLink','help','launchHint','manualCopy','standardPilot'])$(id).hidden=true;
  $('copyStatus').textContent='';
  if(!location.hash){$('title').textContent='Откройте ссылку с доски';$('description').textContent='В Pilot выберите область доски и скопируйте ссылку. Её можно отправить в чат или мессенджер.';return;}
  try{
   const link=parseShareFragment(location.hash);
   $('title').textContent='Вам отправили область доски';
-  $('description').textContent='Откройте Pilot-BIM, чтобы посмотреть выбранный участок. Доска появится с нужным масштабом.';
-  open.href=link.nativeUrl;open.hidden=false;
+  $('description').textContent='Откройте выбранный участок в вашем Pilot. Если запущены оба клиента, можно выбрать нужный.';
+  open.href=link.openUrl;open.hidden=false;$('standardPilot').href=link.nativeUrl;$('standardPilot').hidden=false;
   for(const id of ['requirements','copyLink','help'])$(id).hidden=false;
  }catch{
   $('title').textContent='Не удалось прочитать ссылку';
