@@ -1,5 +1,6 @@
-import {parseShareFragment} from './area-link.mjs';
+import {parseShareFragment} from './area-link.mjs?v=1.4.46';
 const $=id=>document.getElementById(id);
+if(!$('standardPilot')){const a=document.createElement('a');a.id='standardPilot';a.className='secondary';a.hidden=true;a.textContent='Открыть стандартным способом';$('copyLink').after(a);}
 function update(){
  const open=$('openPilot');open.hidden=true;open.removeAttribute('href');$('standardPilot').removeAttribute('href');
  for(const id of ['requirements','copyLink','help','launchHint','manualCopy','standardPilot'])$(id).hidden=true;
@@ -9,7 +10,7 @@ function update(){
   const link=parseShareFragment(location.hash);
   $('title').textContent='Вам отправили область доски';
   $('description').textContent='Откройте выбранный участок в вашем Pilot. Если запущены оба клиента, можно выбрать нужный.';
-  open.href=link.openUrl;open.hidden=false;$('standardPilot').href=link.nativeUrl;$('standardPilot').hidden=false;
+  open.href=link.openUrl||link.nativeUrl.replace('piloturi:','pskboard:');open.hidden=false;$('standardPilot').href=link.nativeUrl;$('standardPilot').hidden=false;
   for(const id of ['requirements','copyLink','help'])$(id).hidden=false;
  }catch{
   $('title').textContent='Не удалось прочитать ссылку';
